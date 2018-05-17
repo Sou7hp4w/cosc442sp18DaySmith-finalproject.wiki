@@ -24,7 +24,7 @@ Tailor as appropriate.  Where you decide to omit a section, you might keep the h
 
 Smith-Day
 
-
+![](https://en.wikipedia.org/wiki/FreeCol)
 image from: https://en.wikipedia.org/wiki/FreeCol 
 
 FreeCol Final Project
