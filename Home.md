@@ -24,7 +24,7 @@ Tailor as appropriate.  Where you decide to omit a section, you might keep the h
 
 Smith-Day
 
-![](https://en.wikipedia.org/wiki/FreeCol)
+
 image from: https://en.wikipedia.org/wiki/FreeCol 
 
 FreeCol Final Project
@@ -142,34 +142,16 @@ TABLE OF CONTENTS
 
 INTRODUCTION
 
-(NOTE 1: THE SOFTWARE TEST PLAN GUIDELINES WERE DERIVED AND DEVELOPED FROM IEEE STANDARD FOR SOFTWARE TEST DOCUMENTATION (829-1998)). 
-
-(Note 2: The ordering of Software Test Plan (STP) elements is not meant to imply that the sections or subsections must be developed or presented in that order. The order of presentation is intended for ease of use, not as a guide to preparing the various elements of the Software Test Plan. If some or all of the content of a section is in another document, then a reference to that material may be listed in place of the corresponding content.)
-
-The Introduction section of the Software Test Plan (STP) provides an overview of the project and the product test strategy, a list of testing deliverables, the plan for development and evolution of the STP, reference material, and agency definitions and acronyms used in the STP.
-
 The Software Test Plan (STP) is designed to prescribe the scope, approach, resources, and schedule of all testing activities. The plan must identify the items to be tested, the features to be tested, the types of testing to be performed, the personnel responsible for testing, the resources and schedule required to complete testing, and the risks associated with the plan.
 
 1.1 Objectives 
-(Describe, at a high level, the scope, approach, resources, and schedule of the testing activities. Provide a concise summary of the test plan objectives, the products to be delivered, major work activities, major work products, major milestones, required resources, and master high-level schedules, budget, and effort requirements.) 
 The approach that we are planning on taking is more of a high level approach to the software. We are looking more at the parent classes which control more of the software than each individual classes, which could result in extensive testing.  
 		1.2 Testing Strategy 
-Testing is the process of analyzing a software item to detect the differences between existing and required conditions and to evaluate the features of the software item. (This may appear as a specific document (such as a Test Specification), or it may be part of the organization's standard test approach. For each level of testing, there should be a test plan and an appropriate set of deliverables. The test strategy should be clearly defined and the Software Test Plan acts as the high-level test plan. Specific testing activities will have their own test plan. Refer to section 5 of this document for a detailed list of specific test plans.)
-		Specific test plan components include:
-Purpose for this level of test,
-Items to be tested,
-Features to be tested,
-Features not to be tested,
-Management and technical approach,
-Pass / Fail criteria,
-Individual roles and responsibilities,
-Milestones, 
-Schedules, and
-Risk assumptions and constraints.
-	The general level of testing our team decided to do was a broad, parent/controller class testing. This allows us to provide a more general level of testing, which in turn should allow us to make overall changes to the program, without having to test each individual item within the code. In regards to the general classes, we are planning on testing the general controller class, as well as the ones for the server, the GUI and the client. We are using the JUnit tests that were provided with the code a our benchmark to make sure that the code still operates as expected. We understand that this does not entirely check to make sure that the code is correct, but it will give us a definite marker for how the code should be operating.
+Testing is the process of analyzing a software item to detect the differences between existing and required conditions and to evaluate the features of the software item.
+			The general level of testing our team decided to do was a broad, parent/controller class testing. This allows us to provide a more general level of testing, which in turn should allow us to make overall changes to the program, without having to test each individual item within the code. In regards to the general classes, we are planning on testing the general controller class, as well as the ones for the server, the GUI and the client. We are using the JUnit tests that were provided with the code a our benchmark to make sure that the code still operates as expected. We understand that this does not entirely check to make sure that the code is correct, but it will give us a definite marker for how the code should be operating.
 		1.3 Scope 
-(Specify the plans for producing both scheduled and unscheduled updates to the Software Test Plan (change management). Methods for distribution of updates shall be specified along with version control and configuration management requirements must be defined.)
 Testing will be performed at several points in the life cycle as the product is constructed. Testing is a very 'dependent' activity. As a result, test planning is a continuing activity performed throughout the system development life cycle. Test plans must be developed for each level of product testing.
+Our tests will be the control classes that control a large majority of the code. In this sense, it should allow us to test a large scope of the code rather than testing each individual class. Version control will be done from GitHub.
 
 		1.5 Definitions and Acronyms 
 (Specify definitions of all terms and agency acronyms required to properly interpret the Software Test Plan. Reference may be made to the Glossary of Terms on the IRMC web page.) 
@@ -184,6 +166,8 @@ Installation guide,
 Features (availability, response time),
 Defect removal procedures, and
 Verification and validation plans.) 
+In this document, we will include:
+
 
 	2.1 Program Modules 
 (Outline testing to be performed by the developer for each module being built.) 
@@ -197,6 +181,7 @@ Verification and validation plans.)
 
 4.  FEATURES NOT TO BE TESTED
 (Identify all features and specific combinations of features that will not be tested along with the reasons.)
+Any features that originated from 
 		
 5.  APPROACH
 (Describe the overall approaches to testing. The approach should be described in sufficient detail to permit identification of the major testing tasks and estimation of the time required to do each task. Identify the types of testing to be performed along with the methods and criteria to be used in performing test activities. Describe the specific methods and procedures for each type of testing. Define the detailed criteria for evaluating the test results.)
@@ -231,38 +216,31 @@ Verification and validation plans.)
 (Specify the criteria to be used to determine whether each item has passed or failed testing.)
 
 6.1 Suspension Criteria
-(Specify the criteria used to suspend all or a portion of the testing activity on test items associated with the plan.)
+
+Suspension of all testing will commence when the code is not functioning properly. Using version control, the team will revert back to the last working product and resume testing 
 
 	6.2 Resumption Criteria
-(Specify the conditions that need to be met to resume testing activities after suspension. Specify the test items that must be repeated when testing is resumed.)
+Suspension will resume after a working version of the code has been restored.
 
 	6.3 Approval Criteria
-(Specify the conditions that need to be met to approve test results. Define the formal testing approval process.)
+Approval of the changes will be done after the code has been checked with the unit testing to make sure that it runs completely
 
 7. TESTING PROCESS
-(Identify the methods and criteria used in performing test activities. Define the specific methods and procedures for each type of test. Define the detailed criteria for evaluating test results.) 
-
 7.1 Test Deliverables
-(Identify the deliverable documents from the test process. Test input and output data should be identified as deliverables. Testing report logs, test incident reports, test summary reports, and metrics' reports must be considered testing deliverables.)
-
+The provided ANT build commands export an XML file containing the results of the Unit tests. In addition, PMD provides markers within the code that show where areas of concern.
 	7.2 Testing Tasks
-(Identify the set of tasks necessary to prepare for and perform testing activities. Identify all intertask dependencies and any specific skills required.)
+Each team member will run tests according to their addins to Eclipse, and then modify the code according the results of the testing/
 
 	7.3 Responsibilities
-(Identify the groups responsible for managing, designing, preparing, executing, witnessing, checking, and resolving test activities. These groups may include the developers, testers, operations staff, technical support staff, data administration staff, and the user staff.)
-
+Each group member is responsible for their respective testing features, in addition to making sure that the code is pushed to GitHub, in addition to having the code run correctly.
 	7.4 Resources
-(Identify the resources allocated for the performance of testing tasks. Identify the organizational elements or individuals responsible for performing testing activities. Assign specific responsibilities. Specify resources by category. If automated tools are to be used in testing, specify the source of the tools, availability, and the usage requirements.)
+Resources for testing include, but are not limited to: Eclipse marketplace, developers website, ReadMe guide, and information from tests.
 
 	7.5 Schedule
-(Identify the high level schedule for each testing task. Establish specific milestones for initiating and completing each type of test activity, for the development of a comprehensive plan, for the receipt of each test input, and for the delivery of test output. Estimate the time required to do each test activity.)
-(When planning and scheduling testing activities, it must be recognized that the testing process is iterative based on the testing task dependencies.)
+
 
 8. ENVIRONMENTAL REQUIREMENTS
-	(Specify both the necessary and desired properties of the test environment including the physical characteristics, communications, mode of usage, and testing supplies. Also provide the levels of security required to perform test activities. Identify special test tools needed and other testing needs (space, machine time, and stationary supplies. Identify the source of all needs that is not currently available to the test group.) 
-
 	8.1 Hardware
-(Identify the computer hardware and network requirements needed to complete test activities.)
 Computer 1:
 
 
@@ -272,25 +250,23 @@ Nvidia GeoForce GTX 1060
 16 GB RAM
 
 	8.2 Software
-(Identify the software requirements needed to complete testing activities.)
 Eclipse
 GitHub
 8.3 Security
-(Identify the testing environment security and asset protection requirements.)
 The testing environment is done completely within Eclipse and the plugins used in Section 8.2. The updated code is then uploaded to GitHub to be merged between the testing team. 
 8.4 Tools
-(Identify the special software tools, techniques, and methodologies employed in the testing efforts. The purpose and use of each tool shall be described. Plans for the acquisition, training, support, and qualification for each tool or technique.)
 Tools being used in Eclipse are as follows:
 CodePro
 PMD
 FindBugs
+Eclemma
+	Each tool was used according to its’ respective user guide and support. All came from the Eclipse marketplace, or were installed through Eclipse. 
 8.5 Risks and Assumptions
 (Identify significant constraints on testing such as test item availability, test resource availability, and time constraints. Identify the risks and assumptions associated with testing tasks including schedule, resources, approach and documentation. Specify a contingency plan for each risk factor.)
 
 9. CHANGE MANAGEMENT PROCEDURES
 
 (Identify the software test plan change management process. Define the change initiation, change review, and change authorization process.) 
-
 
 
 
