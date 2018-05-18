@@ -66,23 +66,23 @@ Revision Date
 Description of Change
 Author
 1
-4/25/2018
+4/11/2018
 Introduction and some of 3 &4
 Noah Day
 2
-5/1/2018
+4/19/2018
 5. Approach section, testing plans
 Jeff Smith
 3
-5/4/ 2018
+4/20/ 2018
 finishing 3 and 4, features to test
 Noah Day
 4
-5/9/2018
+4/23/2018
 6 Criteria and 7 Testing process
 Noah Day
 5
-5/14/2018
+5/4/2018
 verifying current information
 Both
 6
@@ -150,10 +150,10 @@ Verification and validation plans.
 (Describe the testing to be performed on all user documentation to ensure that it is correct, complete, and comprehensive.)
 
 3. FEATURES TO BE TESTED
-	Software features to be tested include, but are not limited to the addition of a
+	Software features to be tested include GUI classes, initially just the full GUI.java file. We are going to test in game controller and handler classes, as this is the biggest thing that affects users experiences. We also plan to test a lot of server side code to make sure everything works efficiently on the front end and the back end. In addition, we want to test the modeling classes in the SERVER files and the COMMON files. However, we do not plan to test all of these files, mostly parent classes or integration of said classes. 
 
 4.  FEATURES NOT TO BE TESTED
-Any features that originated from methods that are not explicitly controlling more than one method will not be directly tested. They will be tested with that of the parent methods.
+Any features that originated from methods that are not explicitly controlling more than one method will not be directly tested. They will be tested with that of the parent methods. We also do not plan to test all subclasses in model files, mostly their parent classes. 
 		
 5.  APPROACH
 
@@ -200,8 +200,10 @@ Suspension will resume after a working version of the code has been restored.
 Approval of the changes will be done after the code has been checked with the unit testing to make sure that it runs completely, and without any failures.
 
 7. TESTING PROCESS
+
 7.1 Test Deliverables
 The provided ANT build commands export an XML file containing the results of the Unit tests. In addition, PMD provides markers within the code that show where areas of concern. We will also provide a document stating what bugs, identified by SpotBugs, were fixed and where they were in the code.
+
 	7.2 Testing Tasks
 Each team member will run tests according to their addins to Eclipse, and then modify the code according the results of the testing. It would be efficient for each member to rerun their tests after the other has tested the code with a different tool, to maintain the progress made before. For example, after one member runs SpotBugs and fixes code, the other should run PMD on the edited code to make sure no design or efficiency flaws were created.
 
@@ -211,10 +213,15 @@ Each group member is responsible for their respective testing features, in addit
 7.4 Resources
 Resources for testing include, but are not limited to: Eclipse marketplace, developers website, ReadMe guide, and information from tests.
 
-	7.5 Schedule
 
+	7.5 Schedule
+April 1-14: Test plan document, review of code files, familiarization with software.
+April 15-29: Individual team member testing
+May 1-9: Regression testing (and retesting)
+May 10-15: Final git commits, finish documentation, pray.
 
 8. ENVIRONMENTAL REQUIREMENTS
+
 	8.1 Hardware
 Computer 1:
 AMD A6-4455M APU, 2.10 GHz Processor
@@ -228,8 +235,10 @@ Nvidia GeoForce GTX 1060 Graphics Card
 	8.2 Software
 Eclipse
 GitHub
+
 8.3 Security
 The testing environment is done completely within Eclipse and the plugins used in Section 8.2. The updated code is then uploaded to GitHub to be merged between the testing team. 
+
 8.4 Tools
 Tools being used in Eclipse are as follows:
 CodePro
@@ -239,6 +248,7 @@ Eclemma
 Hansel
 Did not import into eclipse
 	Each tool was used according to its’ respective user guide and support. All came from the Eclipse marketplace, or were installed through Eclipse. 
+
 8.5 Risks and Assumptions
 There are several risks and assumptions that are made when taking on a task of this size. Not every resource/item is easily accessible to testing, and due to the time constraints, the tests may not completely cover every item or situation; therefore not all scenarios are completely tested for. The assumption though, is that the pre established tests cover all the important features of the game. Each risk is to be dealt with accordingly to how the team sees fit. In the case of any bugs, this would be to provide more tests cases in order to try and fix any errors that would arise from the test cases being absent. These test cases will be modeled after the user’s guide for each subsequent testing tool, and will be modified until they pass the unit testing. This would become more constrained the close to the due date that this occurs.
 
