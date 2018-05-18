@@ -45,7 +45,7 @@ Software Quality Assurance Plan
 
 
 
-Version: 1.0	Date: (05/16/2018)
+Version: 1.7	Date: (05/17/2018)
 
 
 
@@ -65,54 +65,34 @@ Revision #
 Revision Date
 Description of Change
 Author
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+1
+4/25/2018
+Introduction and some of 3 &4
+Noah Day
+2
+5/1/2018
+5. Approach section, testing plans
+Jeff Smith
+3
+5/4/ 2018
+finishing 3 and 4, features to test
+Noah Day
+4
+5/9/2018
+6 Criteria and 7 Testing process
+Noah Day
+5
+5/14/2018
+verifying current information
+Both
+6
+5/15/2018
+8. Environment reqs
+Both
+7
+5/17/2018
+9 change procedures
+Jeff Smith
 
 
 
@@ -157,18 +137,12 @@ Our tests will be the control classes that control a large majority of the code.
 (Specify definitions of all terms and agency acronyms required to properly interpret the Software Test Plan. Reference may be made to the Glossary of Terms on the IRMC web page.) 
 
 TEST ITEMS
-(Specify the test items included in the plan. Supply references to the following item documentation:
+In this document, we will include:
 Requirements specification,
 Design specification,
-Users guide,
-Operations guide,
-Installation guide,
 Features (availability, response time),
 Defect removal procedures, and
-Verification and validation plans.) 
-In this document, we will include:
-
-
+Verification and validation plans. 
 	2.1 Program Modules 
 (Outline testing to be performed by the developer for each module being built.) 
 		
@@ -176,40 +150,40 @@ In this document, we will include:
 (Describe the testing to be performed on all user documentation to ensure that it is correct, complete, and comprehensive.)
 
 3. FEATURES TO BE TESTED
-(Identify all software features and combinations of software features to be tested. Identify the test design specifications associated with each feature and each combination of features.)
-	
+	Software features to be tested include, but are not limited to the addition of a
 
 4.  FEATURES NOT TO BE TESTED
-(Identify all features and specific combinations of features that will not be tested along with the reasons.)
-Any features that originated from 
+Any features that originated from methods that are not explicitly controlling more than one method will not be directly tested. They will be tested with that of the parent methods.
 		
 5.  APPROACH
-(Describe the overall approaches to testing. The approach should be described in sufficient detail to permit identification of the major testing tasks and estimation of the time required to do each task. Identify the types of testing to be performed along with the methods and criteria to be used in performing test activities. Describe the specific methods and procedures for each type of testing. Define the detailed criteria for evaluating the test results.)
-(For each level of testing there should be a test plan and the appropriate set of deliverables. Identify the inputs required for each type of test. Specify the source of the input. Also, identify the outputs from each type of testing and specify the purpose and format for each test output. Specify the minimum degree of comprehensiveness desired. Identify the techniques that will be used to judge the comprehensiveness of the testing effort. Specify any additional completion criteria (e.g., error frequency). The techniques to be used to trace requirements should also be specified.)
+
+The main goal we want to keep in mind while testing is to make sure we do regression testing. With each new test and code edit we want to make sure we did not cause any new faults. Firstly, we plan to run JUnit tests (mostly provided in code) to verify they work. Then we plan to do more component/ integration testing with static analysis tools, such as PMD, an extension that can be used in Eclipse. This test does not take long, but will point out bad design as well as inefficient code. Evaluating these test result should consist of refactoring methods and classes, as well as potential design changes to make sure the code is efficient.
+It is important that we also do coverage tests of our test cases. It would not make sense to run these tests over and over again if they are not sufficient. The integration of EclEmma with Eclipse coverage tools makes EclEmma an attractive tool. We want to evaluate how much of the code we are covering with our test cases to determine if more needs to be done. Evaluating the coverage results shouldn’t be difficult with this tool, and it would be easy to see if more tests need to be added.
+Next we plan to use a FindBugs tool to look at integration, security and performance testing. This tool will point out where there are concerns about the integration of all the pieces of the code and how they interact. It should also tell us if there are any potential memory issues by analyzing things like null pointers and dereferenced variables. This will point out many ‘bugs’ or potential code faults that need to be fixed. To verify we did not change the functionality, it would be imperative to also rerun our component testing after our FindBugs test.
+Google’s CodePro is tool we plan to use for auditing the code, similar to PMD. this tool will help us spot and fix bugs faster to reduce time costs. CodePro would also be useful to generate test cases, however we already have component tests written. Creating these tests and running our tools on them may prove that they are indeed more efficient than what we have. This could take quite some time if it requires re-writing tests that we already have, but theoretically in a larger team, that time would be well spent. 
 
 		5.1 Component Testing 
-(Testing conducted to verify the implementation of the design for one software element (e.g., unit, module) or a collection of software elements. Sometimes called unit testing. The purpose of component testing is to ensure that the program logic is complete and correct and ensuring that the component works as designed.)
- 
+We plan to do a lot of component tests throughout this process. Initially, we want to run the JUnit unit tests that we have to verify they all work. Then we want to run tools like PMD and EclEmma to determine if the source code is efficient and if the test code is sufficient. Inputs for EclEmma would be our test cases, and it would analyze how much of the code is actually being covered with these tests. 
 		5.2 Integration Testing 
-(Testing conducted in which software elements, hardware elements, or both are combined and tested until the entire system has been integrated. The purpose of integration testing is to ensure that design objectives are met and ensures that the software, as a complete entity, complies with operational requirements. Integration testing is also called System Testing.)	 
+We do not have a concrete integration testing tool that we plan to use. However, using SpotBugs to find potential faults and security risks should be sufficient to determine if the code is working well as an entity. Using PMD for design flaws and inefficient code will also help to determine if the software as a unit is operating as efficiently as possible. 
 
 		5.3 Interface Testing 
-(Testing done to ensure that the application operates efficiently and effectively outside the application boundary with all interface systems.)
+No explicit interface testing done.
 	
 		5.4 Security Testing
-(Testing done to ensure that the application systems control and auditability features of the application are functional.)
+SpotBugs will be run on the entire system, and if any code in the controller classes have bugs, those will be a main priority, as well as anything else that is a highest concern level risk. 
 
     		5.5 Performance Testing
-(Testing done to ensure that that the application performs to customer expectations (response time, availability, portability, and scalability)).
+Performance testing in the sense of user side efficiency is not in the plan, however we do plan to test the performance and efficiency of the code. This should in term create a faster and better experience for the user. 
 
      	5.6 Regression Testing
-(Testing done to ensure that that applied changes to the application have not adversely affected previously tested functionality.)
+Regression testing is going to be a main focus with all of these tests. After different tools are used, we plan to rerun tests like PMD, SpotBugs and EclEmma to verify that the changes we are making are not affecting the design and efficiency, the security and system integration, or the coverage of our test cases.
 
 		5.7 Acceptance Testing
-(Testing conducted to determine whether or not a system satisfies the acceptance criteria and to enable the customer to determine whether or not to accept the system. Acceptance testing ensures that customer requirements' objectives are met and that all components are correctly included in a customer package.)
+Acceptance testing is not a major part of this project in our mind. As this is open source software and we have set guidelines, it is difficult to seek customer approval. The only customers would be anyone we want to play our game (as users) and Dehlinger (as a “client”). We do not plan to do explicit acceptance testing throughout this process.
 
 		5.8 Beta Testing
-(Testing, done by the customer, using a pre-release version of the product to verify and validate that the system meets business functional requirements. The purpose of beta testing is to detect application faults, failures, and defects.)
+As above.
 		
 
 6.  PASS / FAIL CRITERIA
@@ -223,17 +197,18 @@ Suspension of all testing will commence when the code is not functioning properl
 Suspension will resume after a working version of the code has been restored.
 
 	6.3 Approval Criteria
-Approval of the changes will be done after the code has been checked with the unit testing to make sure that it runs completely
+Approval of the changes will be done after the code has been checked with the unit testing to make sure that it runs completely, and without any failures.
 
 7. TESTING PROCESS
 7.1 Test Deliverables
-The provided ANT build commands export an XML file containing the results of the Unit tests. In addition, PMD provides markers within the code that show where areas of concern.
+The provided ANT build commands export an XML file containing the results of the Unit tests. In addition, PMD provides markers within the code that show where areas of concern. We will also provide a document stating what bugs, identified by SpotBugs, were fixed and where they were in the code.
 	7.2 Testing Tasks
-Each team member will run tests according to their addins to Eclipse, and then modify the code according the results of the testing/
+Each team member will run tests according to their addins to Eclipse, and then modify the code according the results of the testing. It would be efficient for each member to rerun their tests after the other has tested the code with a different tool, to maintain the progress made before. For example, after one member runs SpotBugs and fixes code, the other should run PMD on the edited code to make sure no design or efficiency flaws were created.
 
 	7.3 Responsibilities
 Each group member is responsible for their respective testing features, in addition to making sure that the code is pushed to GitHub, in addition to having the code run correctly.
-	7.4 Resources
+	
+7.4 Resources
 Resources for testing include, but are not limited to: Eclipse marketplace, developers website, ReadMe guide, and information from tests.
 
 	7.5 Schedule
@@ -242,11 +217,12 @@ Resources for testing include, but are not limited to: Eclipse marketplace, deve
 8. ENVIRONMENTAL REQUIREMENTS
 	8.1 Hardware
 Computer 1:
-
-
+AMD A6-4455M APU, 2.10 GHz Processor
+HP Pavilion ca. 2014
+4 GB RAM
 Computer2:
 i7 Processor
-Nvidia GeoForce GTX 1060
+Nvidia GeoForce GTX 1060 Graphics Card
 16 GB RAM
 
 	8.2 Software
@@ -258,15 +234,16 @@ The testing environment is done completely within Eclipse and the plugins used i
 Tools being used in Eclipse are as follows:
 CodePro
 PMD
-FindBugs
+SpotBugs
 Eclemma
+Hansel
+Did not import into eclipse
 	Each tool was used according to its’ respective user guide and support. All came from the Eclipse marketplace, or were installed through Eclipse. 
 8.5 Risks and Assumptions
-(Identify significant constraints on testing such as test item availability, test resource availability, and time constraints. Identify the risks and assumptions associated with testing tasks including schedule, resources, approach and documentation. Specify a contingency plan for each risk factor.)
+There are several risks and assumptions that are made when taking on a task of this size. Not every resource/item is easily accessible to testing, and due to the time constraints, the tests may not completely cover every item or situation; therefore not all scenarios are completely tested for. The assumption though, is that the pre established tests cover all the important features of the game. Each risk is to be dealt with accordingly to how the team sees fit. In the case of any bugs, this would be to provide more tests cases in order to try and fix any errors that would arise from the test cases being absent. These test cases will be modeled after the user’s guide for each subsequent testing tool, and will be modified until they pass the unit testing. This would become more constrained the close to the due date that this occurs.
 
 9. CHANGE MANAGEMENT PROCEDURES
 
-(Identify the software test plan change management process. Define the change initiation, change review, and change authorization process.) 
-
+The change in the testing process shall occur in the event that any given tools does not perform as expecting. In the case that this occurs, testing shall resume as normal. The initiation of the change shall occur at first from the team member, who will then confirm it with the team. From there, the team will confer about the new tool, and agree on the new implementation process based off of the user’s guide.   If the new tool performs a similar task to that of the previous tool, it should be accepted. We should not be using several tools that all do the same exact thing as this boosts our time and efficiency costs.
 
 
